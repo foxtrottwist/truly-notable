@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  /* Truly Notable Design System */
+  --color-sage-400: #9CAF88;
+  --color-sage-500: #6B7D5A;
+  --color-sage-600: #5A6B49;
+  --color-mint-300: #B8D4A8;
+  --color-coral-400: #E8A07C;
+  --color-coral-500: #D4957A;
+  --color-cream-50: #F5F2E8;
+  --color-cream-100: #FEFDFB;
+  --color-brown-600: #8B5A3C;
+  
+  /* Semantic mappings */
+  --color-primary: var(--color-sage-500);
+  --color-accent: var(--color-coral-400);
+  --color-surface: var(--color-cream-100);
+  --color-muted: var(--color-sage-400);
+  
+  /* Typography */
+  --font-family-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+  
+  /* Spacing (iOS 44px touch targets) */
+  --spacing-touch: 2.75rem; /* 44px */
+  
+  /* Responsive breakpoints */
+  --breakpoint-xs: 320px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  
+  /* Shadows */
+  --shadow-notebook: 0 8px 32px rgba(107, 125, 90, 0.1);
+  --shadow-float: 0 4px 16px rgba(107, 125, 90, 0.15);
+  
+  /* Border radius */
+  --radius-notebook: 0.75rem;
+  --radius-button: 0.5rem;
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-family-sans);
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* iOS safe area support */
+@supports(padding: max(0px)) {
+  .safe-top { padding-top: max(1rem, env(safe-area-inset-top)); }
+  .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .safe-left { padding-left: max(1rem, env(safe-area-inset-left)); }
+  .safe-right { padding-right: max(1rem, env(safe-area-inset-right)); }
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-coral-400);
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom utilities */
+.touch-target {
+  min-height: var(--spacing-touch);
+  min-width: var(--spacing-touch);
+}
+
+.notebook-shadow {
+  box-shadow: var(--shadow-notebook);
+}
+
+.float-shadow {
+  box-shadow: var(--shadow-float);
+}
+
+/* Editor styles */
+.editor-content {
+  line-height: 1.6;
+  font-size: 1rem;
+  outline: none !important;
+  border: none !important;
+}
+
+.editor-content:focus,
+.editor-content:focus-visible,
+.editor-content:focus-within {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.editor-content .ProseMirror {
+  outline: none !important;
+  border: none !important;
+}
+
+.editor-content .ProseMirror:focus {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+  .editor-content {
+    font-size: 1rem; /* iOS Notes consistency */
+  }
+}
+
+/* Vim cursor */
+.vim-cursor {
+  background-color: var(--color-coral-400);
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Command palette backdrop */
+.palette-backdrop {
+  backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Removed CSS drag regions - using data-tauri-drag-region instead */
